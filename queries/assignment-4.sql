@@ -105,3 +105,21 @@ INNER JOIN [delivery].[AcademicTerms] AS t
 ORDER BY t.StartDate DESC, Section ASC
 
 
+
+-- Task 8
+SELECT 
+	st.StudentNumber AS [Student No],
+	CONCAT(u.FirstName, ' ', u.LastName) AS [Full Name],
+	s.SectionCode AS Section,
+	e.EnrolledAtUtc AS [Enrolled At (UTC)],
+	e.FinalScore AS [Final Score],
+	ISNULL(e.FinalGrade, 'Pending') AS Grade
+FROM [delivery].[Enrollments] AS e
+INNER JOIN [delivery].[Sections] AS s
+	ON e.SectionId = s.Id
+INNER JOIN [identity].[StudentProfiles] AS st
+	ON e.StudentId = st.Id
+INNER JOIN [identity].[Users] AS u
+	ON st.UserId = u.Id
+ORDER BY [Final Score] DESC, [Student No] ASC
+
