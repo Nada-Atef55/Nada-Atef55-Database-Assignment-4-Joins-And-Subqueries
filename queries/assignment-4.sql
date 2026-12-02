@@ -70,3 +70,21 @@ FROM [identity].[StudentProfiles] AS s
 INNER JOIN [finance].[Invoices] AS i
 	ON s.Id = i.StudentId AND i.PaidAmount < i.TotalAmount
 ORDER BY Remaining DESC, Invoice ASC
+
+
+
+-- Task 6
+SELECT 
+	i.InvoiceNumber AS Invoice,
+	i.TotalAmount AS [Invoice Total],
+	ISNULL(p.Amount, 0) AS Payment,
+	p.PaidAtUtc AS [Paid At (UTC)],
+	CASE
+		WHEN p.Amount IS NULL THEN 'No Qualifying Payment'
+		ELSE 'Payment Recorded'
+	END AS [Status]
+FROM [finance].[Invoices] AS i
+LEFT JOIN [finance].[Payments] AS p
+	ON i.Id = p.InvoiceId AND p.Amount >= 500
+ORDER BY Invoice ASC, [Paid At (UTC)] DESC
+
