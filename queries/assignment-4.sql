@@ -123,3 +123,25 @@ INNER JOIN [identity].[Users] AS u
 	ON st.UserId = u.Id
 ORDER BY [Final Score] DESC, [Student No] ASC
 
+
+
+-- Task 9
+SELECT 
+	c.Title AS Course,
+	m.Title AS Module,
+	l.Title AS Lesson,
+	ISNULL(l.EstimatedMinutes, 0) AS Minutes,
+	CASE
+		WHEN m.Title IS NULL THEN 'Module Missing'
+		WHEN l.Title IS NULL THEN 'Lesson Missing'
+		WHEN l.IsPublished = 0 THEN 'Draft'
+		ELSE 'Ready'
+	END AS Status
+FROM [academic].[Courses] AS c
+LEFT JOIN [content].[CourseModules] AS m
+	ON c.Id = m.CourseId
+LEFT JOIN [content].[Lessons] AS l
+	ON l.ModuleId = m.Id
+ORDER BY Course ASC, m.SortOrder ASC, l.SortOrder ASC
+
+
