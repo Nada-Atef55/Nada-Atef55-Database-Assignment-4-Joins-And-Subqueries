@@ -38,3 +38,35 @@ FROM [identity].[StudentProfiles] AS s
 INNER JOIN [identity].[Users] AS u
 	ON s.UserId = u.Id
 ORDER BY s.AdmissionDate DESC, s.StudentNumber ASC
+
+
+
+-- Task 4
+SELECT 
+	c.Code,
+	c.Title AS [Course],
+	c.CreditHours AS [Credit Hourse],
+	c.Price
+FROM [academic].[Courses] AS c
+WHERE c.IsActive = 1 AND NOT EXISTS
+(
+	SELECT 1 
+	FROM [content].[CourseModules] AS cm
+	WHERE cm.CourseId = c.Id
+)
+ORDER BY [Credit Hourse] DESC, Course ASC
+
+
+-- Task 5
+SELECT 
+	s.StudentNumber AS [Student No],
+	i.InvoiceNumber AS Invoice,
+	i.TotalAmount AS Total,
+	i.PaidAmount AS Paid,
+	(i.TotalAmount - i.PaidAmount) AS Remaining,
+	i.DueAtUtc AS [Due (UTC)],
+	DATEDIFF(DAY, SYSDATETIME(), i.DueAtUtc) AS [Days Until Due]
+FROM [identity].[StudentProfiles] AS s
+INNER JOIN [finance].[Invoices] AS i
+	ON s.Id = i.StudentId AND i.PaidAmount < i.TotalAmount
+ORDER BY Remaining DESC, Invoice ASC
