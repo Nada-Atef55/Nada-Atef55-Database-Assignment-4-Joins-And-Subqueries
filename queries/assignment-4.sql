@@ -196,3 +196,25 @@ INNER JOIN [identity].[StudentProfiles] AS st
 INNER JOIN [identity].[Users] AS u
 	ON st.UserId = u.Id
 ORDER BY Course ASC, Score DESC
+
+
+
+-- Task 12
+SELECT 
+	c.Title AS Course,
+	s.SectionCode AS Section,
+	s.Capacity,
+	COUNT(*) AS [Seats Taken],
+	s.Capacity - COUNT(*) AS [Seats Left],
+	CASE
+		WHEN S.Capacity = 0 THEN NULL
+		ELSE CAST(COUNT(*)*1.0 / s.Capacity AS DECIMAL(5, 2)) 
+	END AS Occupancy
+FROM (SELECT * FROM [delivery].[Enrollments] WHERE EnrollmentStatusId = 2) AS e
+INNER JOIN [delivery].[Sections] AS s
+	ON e.SectionId = s.Id 
+INNER JOIN [academic].[Courses] AS c
+	ON c.Id = s.CourseId AND c.IsActive = 1
+GROUP BY s.SectionCode, c.Title, s.Capacity 
+HAVING COUNT(*) >= 20
+ORDER BY Occupancy DESC, Section ASC
