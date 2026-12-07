@@ -276,13 +276,25 @@ SELECT
 	c1.Price
 FROM [academic].[Courses] AS c1
 WHERE c1.IsActive = 1 AND c1.Price > (SELECT AVG(
-										CASE
-											WHEN c2.IsActive = 0 THEN NULL
-											ELSE c2.Price
-										END
-										) 
+												CASE
+													WHEN c2.IsActive = 0 THEN NULL
+													ELSE c2.Price
+												END
+												) 
 									  FROM [academic].[Courses] AS c2
 									  )
 ORDER BY c1.Price DESC, c1.Code ASC
 
 
+
+-- Task 16
+SELECT 
+	c1.Code,
+	c1.Title AS Course,
+	c1.CreditHours,
+	c1.Price
+FROM [academic].[Courses] AS c1
+WHERE c1.CreditHours IN (SELECT DISTINCT TOP (2) c2.CreditHours 
+						FROM [academic].[Courses] AS c2 
+						ORDER BY c2.CreditHours DESC)
+ORDER BY c1.CreditHours DESC, c1.Price DESC, c1.Code ASC
