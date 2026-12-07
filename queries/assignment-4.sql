@@ -315,3 +315,18 @@ WHERE c1.IsActive = 1 AND c1.Price != (SELECT MAX(c3.Price) FROM [academic].[Cou
 												WHERE c2.IsActive = 1
 												ORDER BY c2.Price DESC)
 ORDER BY c1.CreditHours DESC, c1.Title ASC, c1.Code ASC
+
+
+-- Task 18
+SELECT 
+	d.Name AS [Department],
+	c.Code AS [Course Code],
+	c.Title AS [Course],
+	c.Price
+FROM [academic].[Departments] AS d
+INNER JOIN [academic].[Courses] AS c
+	ON c.DepartmentId = d.Id AND c.IsActive = 1
+		AND c.Price = (SELECT MAX(c2.Price) 
+							FROM [academic].[Courses] AS c2
+							WHERE c2.IsActive = 1 AND c2.DepartmentId = c.DepartmentId)
+ORDER BY Department ASC, Course ASC, [Course Code] ASC 
