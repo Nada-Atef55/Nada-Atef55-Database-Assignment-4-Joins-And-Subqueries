@@ -268,3 +268,21 @@ HAVING COUNT(*) >= 20
 ORDER BY Year ASC, Month# ASC
 
 
+
+-- Task 15
+SELECT 
+	c1.Code,
+	c1.Title,
+	c1.Price
+FROM [academic].[Courses] AS c1
+WHERE c1.IsActive = 1 AND c1.Price > (SELECT AVG(
+										CASE
+											WHEN c2.IsActive = 0 THEN NULL
+											ELSE c2.Price
+										END
+										) 
+									  FROM [academic].[Courses] AS c2
+									  )
+ORDER BY c1.Price DESC, c1.Code ASC
+
+
