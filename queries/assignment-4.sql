@@ -330,3 +330,21 @@ INNER JOIN [academic].[Courses] AS c
 							FROM [academic].[Courses] AS c2
 							WHERE c2.IsActive = 1 AND c2.DepartmentId = c.DepartmentId)
 ORDER BY Department ASC, Course ASC, [Course Code] ASC 
+
+
+-- Task 19
+SELECT
+	it.Department,
+	COUNT(*) AS [Graded Courses],
+	CAST(AVG(it.[Course Average]) AS DECIMAL(5, 2)) AS [Department Average]
+FROM (SELECT d.Name AS Department, c.Id AS Course, AVG(e.FinalScore) AS [Course Average]
+		FROM [delivery].[Enrollments] AS e
+		INNER JOIN [delivery].[Sections] AS s
+			ON e.SectionId = s.Id
+		INNER JOIN [academic].[Courses] AS c
+			ON s.CourseId = c.Id
+		INNER JOIN [academic].[Departments] AS d
+			ON c.DepartmentId = d.Id
+		GROUP BY d.Name, c.Id) AS it
+GROUP BY it.Department
+ORDER BY [Department Average] DESC, it.Department ASC
