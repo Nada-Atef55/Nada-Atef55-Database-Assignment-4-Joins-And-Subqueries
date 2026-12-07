@@ -294,7 +294,24 @@ SELECT
 	c1.CreditHours,
 	c1.Price
 FROM [academic].[Courses] AS c1
-WHERE c1.CreditHours IN (SELECT DISTINCT TOP (2) c2.CreditHours 
-						FROM [academic].[Courses] AS c2 
-						ORDER BY c2.CreditHours DESC)
+WHERE c1.IsActive = 1 AND c1.CreditHours IN (SELECT DISTINCT TOP (2) c2.CreditHours 
+												FROM [academic].[Courses] AS c2
+												WHERE c2.IsActive = 1
+												ORDER BY c2.CreditHours DESC)
 ORDER BY c1.CreditHours DESC, c1.Price DESC, c1.Code ASC
+
+
+
+-- Task 17
+SELECT 
+	c1.Code,
+	c1.Title AS Course,
+	c1.CreditHours,
+	c1.Price
+FROM [academic].[Courses] AS c1
+WHERE c1.IsActive = 1 AND c1.Price != (SELECT MAX(c3.Price) FROM [academic].[Courses] AS c3 WHERE c3.IsActive = 1)
+							AND c1.Price IN (SELECT DISTINCT TOP (2) c2.Price 
+												FROM [academic].[Courses] AS c2
+												WHERE c2.IsActive = 1
+												ORDER BY c2.Price DESC)
+ORDER BY c1.CreditHours DESC, c1.Title ASC, c1.Code ASC
